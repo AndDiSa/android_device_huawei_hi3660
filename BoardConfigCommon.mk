@@ -43,7 +43,7 @@ TARGET_USES_HWC2 := true
 TARGET_RUNNING_WITHOUT_SYNC_FRAMEWORK := true
 
 # Init
-TARGET_INIT_VENDOR_LIB := //$(COMMON_PATH)/resources:init_hisi
+$(call soong_config_set,libinit,vendor_init_lib,//$(COMMON_PATH):init_hisi)
 TARGET_RECOVERY_DEVICE_MODULES := init_hisi
 
 # Kernel
