@@ -61,6 +61,15 @@
 
 /sys/class/leds/torch brightness		0664 system system
 /sys/class/leds/torch flash_thermal_protect	0664 system system
+/sys/class/leds/red brightness			0664 system system
+/sys/class/leds/red delay_on			0664 system system
+/sys/class/leds/red delay_off			0664 system system
+/sys/class/leds/green brightness		0664 system system
+/sys/class/leds/green delay_on			0664 system system
+/sys/class/leds/green delay_off			0664 system system
+/sys/class/leds/blue brightness			0664 system system
+/sys/class/leds/blue delay_on			0664 system system
+/sys/class/leds/blue delay_off			0664 system system
 
 /dev/hifi_misc                                  0770 root audio
 /dev/voice_proxy_vowifi                         0660 root audio
