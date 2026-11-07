@@ -11,4 +11,5 @@ ro.fastbootd.available=true
 # Recovery
 persist.vendor.recovery_update=true
 ro.recovery.ui.blank_unblank_on_init=true
-
+# Force GPU composition for virtual displays (fixes Chromecast / Miracast black screen)
+ro.surface_flinger.max_virtual_display_dimension=1
