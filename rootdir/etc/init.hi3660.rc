@@ -1326,8 +1326,8 @@ on property:vold.decrypt=trigger_default_encryption
     start surfaceflinger
     start defaultcrypto
 
-on property:sys.factory_pwr_ctrl=true
-    write /sys/class/hw_power/soc_control/control "rc 0 55 75"
+#on property:sys.factory_pwr_ctrl=true
+#    write /sys/class/hw_power/soc_control/control "rc 0 55 75"
 
 on property:vold.decrypt=trigger_shutdown_framework
     trigger data_not_ready

@@ -1,0 +1,14 @@
+# Bluetooth
+persist.sys.bt.esco_transport_unit_size=16
+# Charger
+ro.charger.disable_init_blank=true
+# Display & Graphics
+renderthread.skia.reduceopstasksplitting=true
+ro.hwui.render_ahead=20
+service.sf.prime_shader_cache=0
+# Fastbootd
+ro.fastbootd.available=true
+# Recovery
+persist.vendor.recovery_update=true
+ro.recovery.ui.blank_unblank_on_init=true
+

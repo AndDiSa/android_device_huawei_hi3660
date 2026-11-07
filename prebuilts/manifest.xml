@@ -230,6 +230,10 @@
         <transport>hwbinder</transport>
         <version>1.2</version>
         <interface>
+            <name>IDisplayEffectClient</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
             <name>IEffect</name>
             <instance>default</instance>
         </interface>
