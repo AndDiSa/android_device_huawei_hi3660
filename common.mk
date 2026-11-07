@@ -154,7 +154,8 @@ PRODUCT_PACKAGES += \
     init.connectivity.hi3660.rc \
     init.hi3660.rc \
     init.usb.hi3660.rc \
-    ueventd.hi3660.rc
+    ueventd.hi3660.rc \
+    vendor.huawei.hardware.services.rc
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilts/make_f2fs:$(TARGET_RECOVERY_OUT)/root/system/bin/make_f2fs \
