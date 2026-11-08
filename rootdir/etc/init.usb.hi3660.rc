@@ -67,7 +67,18 @@ on charger-config-usb_gadget && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/strings/0x409/manufacturer ${ro.product.manufacturer}
     write /config/usb_gadget/g1/strings/0x409/product ${ro.product.model}
 
+on property:sys.usb.config=none && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
+    stop adbd
+    setprop sys.usb.ffs.ready 0
+    write /sys/devices/virtual/android_usb/android0/port_mode 1
+    write /config/usb_gadget/g1/bDeviceClass 0
+    write /config/usb_gadget/g1/bDeviceSubClass 0
+    write /config/usb_gadget/g1/bDeviceProtocol 0
+    setprop sys.usb.state ${sys.usb.config}
+
 on property:sys.usb.config=adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x12d1
     write /config/usb_gadget/g1/idProduct 0x103A
 
@@ -75,11 +86,13 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=adb && property:sys.u
     write /sys/devices/virtual/android_usb/android0/port_mode 2
 
 on property:sys.usb.config=mtp && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x12d1
     write /config/usb_gadget/g1/idProduct 0x107e
     write /sys/devices/virtual/android_usb/android0/port_mode 3
 
 on property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x12d1
     write /config/usb_gadget/g1/idProduct 0x107e
 
@@ -87,11 +100,13 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb && property:s
     write /sys/devices/virtual/android_usb/android0/port_mode 4
 
 on property:sys.usb.config=ptp && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x12d1
     write /config/usb_gadget/g1/idProduct 0x107e
     write /sys/devices/virtual/android_usb/android0/port_mode 5
 
 on property:sys.usb.config=ptp,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x12d1
     write /config/usb_gadget/g1/idProduct 0x107e
 
@@ -99,11 +114,13 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=ptp,adb && property:s
     write /sys/devices/virtual/android_usb/android0/port_mode 6
 
 on property:sys.usb.config=accessory && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x18d1
     write /config/usb_gadget/g1/idProduct 0x2d00
     write /sys/devices/virtual/android_usb/android0/port_mode 11
 
 on property:sys.usb.config=accessory,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x18d1
     write /config/usb_gadget/g1/idProduct 0x2d01
 
@@ -111,11 +128,13 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=accessory,adb && prop
     write /sys/devices/virtual/android_usb/android0/port_mode 12
 
 on property:sys.usb.config=audio_source && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x18d1
     write /config/usb_gadget/g1/idProduct 0x2d02
     write /sys/devices/virtual/android_usb/android0/port_mode 21
 
 on property:sys.usb.config=audio_source,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x18d1
     write /config/usb_gadget/g1/idProduct 0x2d03
 
@@ -123,11 +142,13 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=audio_source,adb && p
     write /sys/devices/virtual/android_usb/android0/port_mode 22
 
 on property:sys.usb.config=accessory,audio_source && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x18d1
     write /config/usb_gadget/g1/idProduct 0x2d04
     write /sys/devices/virtual/android_usb/android0/port_mode 23
 
 on property:sys.usb.config=accessory,audio_source,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x18d1
     write /config/usb_gadget/g1/idProduct 0x2d05
 
@@ -135,20 +156,24 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=accessory,audio_sourc
     write /sys/devices/virtual/android_usb/android0/port_mode 24
 
 on property:sys.usb.config=midi && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x18d1
     write /config/usb_gadget/g1/idProduct 0x4ee9
 
 on property:sys.usb.config=midi,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x18d1
     write /config/usb_gadget/g1/idProduct 0x4ee9
 
 on property:sys.usb.config=rndis && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x12d1
     write /config/usb_gadget/g1/idProduct 0x108a
     write /sys/class/android_usb/android0/f_rndis/wceis  1
     write /sys/devices/virtual/android_usb/android0/port_mode 9
 
 on property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/idVendor 0x12d1
     write /config/usb_gadget/g1/idProduct 0x108a
     write /sys/class/android_usb/android0/f_rndis/wceis  1
