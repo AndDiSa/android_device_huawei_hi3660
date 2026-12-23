@@ -1,0 +1,30 @@
+From 9a91584178f1c16256fa2c675348a6c9ad87c9a3 Mon Sep 17 00:00:00 2001
+From: AndDiSa <anddisa@googlemail.com>
+Date: Wed, 23 Dec 2026 14:57:50 +0100
+Subject: [PATCH] AudioHalVersionInfo: Re-add HIDL 4.0 to VERSIONS
+
+Keep AudioHalVersionInfo.VERSIONS in sync with sAudioHALVersions
+in frameworks/av/media/libaudiohal/FactoryHal.cpp for legacy
+HIDL 4.0 audio HAL devices (hi3660).
+
+Change-Id: I36430b7cc95d690f63f210df1dc82f17e7512bd3
+---
+ media/java/android/media/AudioHalVersionInfo.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/media/java/android/media/AudioHalVersionInfo.java b/media/java/android/media/AudioHalVersionInfo.java
+index 3e456a65c..5ba7fdbec 100644
+--- a/media/java/android/media/AudioHalVersionInfo.java
++++ b/media/java/android/media/AudioHalVersionInfo.java
+@@ -84,7 +84,7 @@ public final class AudioHalVersionInfo implements Parcelable, Comparable<AudioHa
+      * there is a change to supported versions.
+      */
+     public static final @NonNull List<AudioHalVersionInfo> VERSIONS =
+-            List.of(AIDL_1_0, HIDL_7_1, HIDL_7_0, HIDL_6_0);
++            List.of(AIDL_1_0, HIDL_7_1, HIDL_7_0, HIDL_6_0, HIDL_4_0);
+ 
+     private static final String TAG = "AudioHalVersionInfo";
+     private AudioHalVersion mHalVersion = new AudioHalVersion();
+-- 
+2.53.0
+

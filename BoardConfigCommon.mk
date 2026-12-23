@@ -58,6 +58,7 @@ BOARD_KERNEL_CMDLINE := loglevel=4 initcall_debug=n page_tracker=on slub_min_obj
 BOARD_KERNEL_CMDLINE += androidboot.selinux=enforcing
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 BOARD_KERNEL_CMDLINE += androidboot.super_partition=system
+BOARD_KERNEL_CMDLINE += cgroup_v2_freeze=1
 BOARD_MKBOOTIMG_ARGS := --kernel_offset $(BOARD_KERNEL_OFFSET) --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --second_offset $(BOARD_SECOND_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET) --header_version $(BOARD_BOOT_HEADER_VERSION)
 
 BOARD_CUSTOM_BOOTIMG := true
@@ -71,8 +72,17 @@ TARGET_KERNEL_CONFIG := hisi3660_defconfig
 TARGET_KERNEL_CLANG_VERSION := r416183b
 TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/$(HOST_PREBUILT_TAG)/clang-$(TARGET_KERNEL_CLANG_VERSION)
 TARGET_KERNEL_LLVM_BINUTILS := false
+KERNEL_CC := CC=clang
+KERNEL_CROSS_COMPILE := \
+    CROSS_COMPILE=$(abspath .)/prebuilts/gcc/$(HOST_PREBUILT_TAG)/aarch64/aarch64-linux-android-4.9/bin/aarch64-linux-android- \
+    CROSS_COMPILE_ARM32=$(abspath .)/prebuilts/gcc/$(HOST_PREBUILT_TAG)/arm/arm-linux-androideabi-4.9/bin/arm-linux-androideabi- \
+    HOSTCC=$(TARGET_KERNEL_CLANG_PATH)/bin/clang \
+    HOSTCXX=$(TARGET_KERNEL_CLANG_PATH)/bin/clang++ \
+    HOSTLD=$(TARGET_KERNEL_CLANG_PATH)/bin/ld.lld \
+    HOSTAR=$(TARGET_KERNEL_CLANG_PATH)/bin/llvm-ar
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
-    HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-line-argument"
+    HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-line-argument" \
+    HOSTLDFLAGS="-fuse-ld=lld"
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
@@ -153,6 +163,7 @@ VENDOR_SECURITY_PATCH := 2022-07-05
 # Vintf
 DEVICE_MANIFEST_FILE := $(COMMON_PATH)/prebuilts/manifest.xml
 DEVICE_MATRIX_FILE := $(COMMON_PATH)/prebuilts/compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(COMMON_PATH)/vintf/device_framework_matrix.xml
 
 # Vulkan
 TARGET_USES_VULKAN := true

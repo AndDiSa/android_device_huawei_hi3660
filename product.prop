@@ -8,6 +8,8 @@ ro.hwui.render_ahead=20
 service.sf.prime_shader_cache=0
 # Fastbootd
 ro.fastbootd.available=true
+# FUSE passthrough (Android 17 MediaProvider -> backported 4.9 FUSE passthrough)
+persist.sys.fuse.passthrough.enable=true
 # Recovery
 persist.vendor.recovery_update=true
 ro.recovery.ui.blank_unblank_on_init=true

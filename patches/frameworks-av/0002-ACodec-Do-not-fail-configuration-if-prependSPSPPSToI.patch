@@ -1,0 +1,38 @@
+From 165e0a11705298a19d681af8539ea3fe4e2a9b77 Mon Sep 17 00:00:00 2001
+From: AndDiSa <anddisa@googlemail.com>
+Date: Wed, 23 Dec 2026 14:55:19 +0100
+Subject: [PATCH 2/2] ACodec: Do not fail configuration if
+ prependSPSPPSToIDRFrames is unsupported
+
+Legacy vendor OMX video encoders (such as HiSilicon Kirin 960's
+libOMX.hisi.video.encoder.so) do not implement the Google OMX extension
+OMX.google.android.index.prependSPSPPSToIDRFrames.
+Log a warning and continue with prependSPSPPS = 0 instead of failing.
+
+Change-Id: I839a42305287b0287d57025c40f9aaa95770fe2f
+---
+ media/libstagefright/ACodec.cpp | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/media/libstagefright/ACodec.cpp b/media/libstagefright/ACodec.cpp
+index 06446e2..96f87b4 100644
+--- a/media/libstagefright/ACodec.cpp
++++ b/media/libstagefright/ACodec.cpp
+@@ -1890,10 +1890,10 @@ status_t ACodec::configureCodec(
+         }
+ 
+         if (err != OK) {
+-            ALOGE("Encoder could not be configured to emit SPS/PPS before "
+-                  "IDR frames. (err %d)", err);
+-
+-            return err;
++            ALOGW("Encoder could not be configured to emit SPS/PPS before "
++                  "IDR frames. (err %d), ignoring", err);
++            prependSPSPPS = 0;
++            err = OK;
+         }
+     }
+ 
+-- 
+2.53.0
+

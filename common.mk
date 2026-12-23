@@ -17,8 +17,8 @@ PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 PRODUCT_CHARACTERISTICS := tablet
 
 # ART
-# Keep dexpreopt and runtime GC aligned on the legacy 4.9 kernel.
-PRODUCT_ENABLE_UFFD_GC := false
+# Enable Concurrent Mark-Compact GC via backported userfaultfd + MREMAP_DONTUNMAP.
+PRODUCT_ENABLE_UFFD_GC := true
 
 # Audio
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
@@ -192,7 +192,7 @@ PRODUCT_PACKAGES += \
 
 # Livedisplay
 PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay@2.1-service.huawei
+    vendor.lineage.livedisplay-service.huawei
 
 # Media
 PRODUCT_PACKAGES += \
@@ -210,8 +210,7 @@ PRODUCT_COPY_FILES += \
 
 # Memtrack
 PRODUCT_PACKAGES += \
-    android.hardware.memtrack@1.0-impl \
-    android.hardware.memtrack@1.0-service
+    android.hardware.memtrack-service.huawei
 
 # Misc
 PRODUCT_PACKAGES += \
@@ -223,7 +222,6 @@ PRODUCT_PACKAGES += \
 
 # Vendor libraries required by the Huawei graphics blobs.
 PRODUCT_PACKAGES += \
-    android.hardware.configstore-utils.vendor \
     libion.vendor \
     libutilscallstack.vendor
 
@@ -329,6 +327,7 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/google/pixel/power-libperfmgr \
     device/huawei/compat
 
 # Speed profile services and wifi-service to reduce RAM and storage
@@ -346,7 +345,7 @@ PRODUCT_PACKAGES += \
 
 # Touch
 PRODUCT_PACKAGES += \
-    vendor.lineage.touch@1.0-service.huawei
+    vendor.lineage.touch-service.huawei
 
 # USB
 PRODUCT_PACKAGES += \
@@ -355,8 +354,7 @@ PRODUCT_PACKAGES += \
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-impl \
-    android.hardware.vibrator@1.0-service
+    android.hardware.vibrator-service.huawei
 
 # WiFi
 PRODUCT_PACKAGES += \
