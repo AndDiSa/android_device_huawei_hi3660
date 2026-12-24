@@ -81,6 +81,8 @@ KERNEL_CROSS_COMPILE := \
     HOSTLD=$(TARGET_KERNEL_CLANG_PATH)/bin/ld.lld \
     HOSTAR=$(TARGET_KERNEL_CLANG_PATH)/bin/llvm-ar
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
+    LLVM= \
+    LLVM_IAS=0 \
     HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-line-argument" \
     HOSTLDFLAGS="-fuse-ld=lld"
 
