@@ -218,6 +218,9 @@ PRODUCT_PACKAGES += \
     libstdc++_vendor_symlink32 \
     libstdc++_vendor_symlink64 \
     libui-v28 \
+    android.hardware.configstore@1.0 \
+    android.hardware.configstore@1.1 \
+    android.hardware.configstore-utils \
     libion
 
 # Vendor libraries required by the Huawei graphics blobs.

@@ -44,6 +44,7 @@ TARGET_RUNNING_WITHOUT_SYNC_FRAMEWORK := true
 
 # Init
 $(call soong_config_set,libinit,vendor_init_lib,//$(COMMON_PATH):init_hisi)
+$(call soong_config_set_bool,libion,legacy_impl,true)
 TARGET_RECOVERY_DEVICE_MODULES := init_hisi
 
 # Kernel
