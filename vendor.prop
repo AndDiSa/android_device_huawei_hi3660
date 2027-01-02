@@ -60,6 +60,7 @@ persist.vendor.smart_pool=1
 
 # Graphics
 ro.hardware.egl?=mali
+ro.hardware.vulkan=hi3660
 
 # Media
 debug.stagefright.ccodec=1
